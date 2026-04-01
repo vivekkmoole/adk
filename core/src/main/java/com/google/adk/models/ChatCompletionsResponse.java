@@ -20,7 +20,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Data Transfer Objects for Chat Completion and Chat Completion Chunk API responses.
@@ -93,40 +92,14 @@ final class ChatCompletionsResponse {
     public String role;
 
     @JsonProperty("tool_calls")
-    public List<ToolCall> toolCalls;
+    public List<ChatCompletionsCommon.ToolCall> toolCalls;
 
-    // function_call is not supported in ChatCompletionChunk and ChatCompletion support is
-    // deprecated.
+    // function_call is deprecated.
     @JsonProperty("function_call")
-    public Function functionCall; // Fallback for deprecated top-level function calls
+    public ChatCompletionsCommon.Function functionCall;
 
     public List<Annotation> annotations;
     public Audio audio;
-  }
-
-  @JsonIgnoreProperties(ignoreUnknown = true)
-  static class ToolCall {
-    // Index is only used in ChatCompletionChunk.
-    public Integer index;
-    public String id;
-    public String type;
-    public Function function;
-    public Custom custom;
-
-    @JsonProperty("extra_content")
-    public Map<String, Object> extraContent;
-  }
-
-  @JsonIgnoreProperties(ignoreUnknown = true)
-  static class Function {
-    public String name;
-    public String arguments; // JSON string
-  }
-
-  @JsonIgnoreProperties(ignoreUnknown = true)
-  static class Custom {
-    public String input;
-    public String name;
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
